@@ -58,7 +58,7 @@ As of Fedora 45.
 | Bluetooth | `8087:0037` | ✅ Works | `btusb` |
 | Fingerprint reader (Goodix) | `27c6:634c` | ✅ Works | Login and `sudo` |
 | Touchscreen | `2808:3dc2` | ✅ Works | Multi-touch |
-| Webcam (8 MP) | | ❗ Picture looks unprocessed, privacy light stays off | [Turned off in the BIOS for now](docs/camera.md) |
+| Webcam (8 MP) | | ❗ Picture looks unprocessed, privacy light stays off | [Best turned off in the BIOS until fixed](docs/camera.md) |
 | IR camera | | ❓ Not tested | [Not listed by `libcamera`](docs/camera.md) |
 | Speakers, microphone | | ✅ Works | SoundWire, Cirrus Logic amplifiers |
 | Suspend (s2idle) | | ✅ Works | [About 10% of the battery per day](docs/power.md#suspend) (about 0.4 W) |
@@ -74,7 +74,7 @@ As of Fedora 45.
 ## Guides
 
 - [Power use](docs/power.md): suspend, display self refresh (PSR)
-- [Camera](docs/camera.md): why it is turned off for now
+- [Camera](docs/camera.md): why it is best turned off for now
 
 ## Licence
 

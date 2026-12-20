@@ -1,7 +1,8 @@
 # Camera
 
-**Status: turned off in the BIOS for now.** On Fedora 45 the camera works, but the picture
-looks unprocessed and the privacy light stays off while it is in use.
+**Status: works on Fedora 45, but the picture looks unprocessed and the privacy light stays
+off while it is in use.** Until this is fixed, it is best to turn the camera off in the BIOS
+setup. Work on a fix is ongoing.
 
 The laptop has an 8 MP camera (OmniVision OV08X40) and an IR camera (Himax HM1092), both
 behind the Intel IPU6 (PCI `8086:7d19`). There is no camera shutter.
@@ -40,6 +41,10 @@ gpio_usbio.usbio-gpio usbio.usbio-gpio.0: [Firmware Bug]: GPIO 4 is not in FW pi
 
 Until the privacy light works, turn the camera off in the BIOS setup. Apps then cannot
 use it at all.
+
+The unprocessed picture is not a safeguard. It already shows shapes and colours, so an app
+that reads the camera could turn it into a normal picture, and the light would stay off the
+whole time.
 
 **Undo:** turn it back on in the BIOS setup.
 
