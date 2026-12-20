@@ -1,0 +1,54 @@
+# Camera
+
+**Status: turned off in the BIOS for now.** On Fedora 45 the camera works, but the picture
+looks unprocessed and the privacy light stays off while it is in use.
+
+The laptop has an 8 MP camera (OmniVision OV08X40) and an IR camera (Himax HM1092), both
+behind the Intel IPU6 (PCI `8086:7d19`). There is no camera shutter.
+
+## Fedora 43 and 45
+
+| | Fedora 43 | Fedora 45 |
+|---|---|---|
+| Camera found by apps | No | Yes |
+| Picture | | Looks like raw sensor output, without colour or brightness correction |
+| Privacy light | | Stays off |
+
+On Fedora 45, `cam -l` (from `libcamera-tools`, version 0.7.2) lists one camera:
+
+```
+Available cameras:
+1: Internal front camera (\_SB_.PC00.LNK1)
+```
+
+The IR camera is not listed.
+
+## Privacy light
+
+The light next to the camera does not turn on while the camera is in use, so there is no
+sign that it is recording. The kernel registers a light only for the IR camera's
+illuminator (`HIMX1092_00::ir_flood_led` in `/sys/class/leds`), and none for the 8 MP camera.
+
+The kernel also logs this when the USB bridge that controls the camera's power and lights
+starts. Whether it is related has not been checked:
+
+```
+gpio_usbio.usbio-gpio usbio.usbio-gpio.0: [Firmware Bug]: GPIO 4 is not in FW pins bitmap
+```
+
+## Recommendation
+
+Until the privacy light works, turn the camera off in the BIOS setup. Apps then cannot
+use it at all.
+
+**Undo:** turn it back on in the BIOS setup.
+
+## Kernel log
+
+After each boot or resume, the kernel logs this once or more:
+
+```
+auxiliary intel_ipu6.psys.40: Failed to get runtime PM
+```
+
+Its effect, if any, is unknown.

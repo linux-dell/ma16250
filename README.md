@@ -1,0 +1,81 @@
+# Linux on the Dell Pro Max 16 Premium (MA16250)
+
+Notes from running Fedora on one MA16250: what works, what needed fixing, and how to
+undo each fix.
+
+> Unofficial. Not affiliated with or endorsed by Dell or the Fedora Project.
+
+> [!TIP]
+> Dell officially supports this laptop with its OEM version of Ubuntu 24.04 LTS. If you do
+> not mind which distribution you use, that is the easiest choice. This repository is for
+> everyone else.
+
+See also [Linux on the Dell Pro Max 18 Plus (MB18250)](https://github.com/linux-dell/mb18250).
+
+## Installation
+
+Nothing special is needed. Fedora Workstation installed normally and booted straight
+away, with no workarounds. Everything in this repository is about what comes after.
+
+## Test machine
+
+**Ownership**: I currently have this device
+
+| | |
+|---|---|
+| CPU | Intel Core Ultra 7 265H |
+| Memory | 32 GB LPDDR5X, 8400 MT/s, soldered |
+| GPU | Intel Arc 140T (integrated), no discrete GPU |
+| Display | 16-inch tandem OLED, 3840x2400, 30–120 Hz variable refresh, HDR, touch |
+| Camera | 8 MP with IR, no shutter |
+| Input | Haptic touchpad, fingerprint reader (both Goodix), backlit keyboard with Copilot key |
+| Battery | 6-cell, 96 Wh, Long Life Cycle (LCL) |
+| Charger | 100 W USB-C |
+| BIOS | 1.12.0 (2026-07-14), Secure Boot enabled |
+| OS | Fedora Workstation 45, kernel 7.3.8, GNOME 51 on Wayland |
+
+Last checked: 2026-12-21. Other configurations and versions may behave differently.
+
+## Hardware status
+
+As of Fedora 45.
+
+| | Meaning |
+|---|---|
+| ✅ | Works out of the box |
+| ✳️ | Works, but worth a look, for example something to optimise |
+| ☑️ | Works after extra steps, such as installing a driver or running a script |
+| ❗ | Works, but with a problem that seriously affects use |
+| 🔄 | Work in progress |
+| ❌ | Does not work, or no solution found yet |
+| ❓ | Unknown or not tested |
+
+| Hardware | ID | Status | Notes |
+|---|---|---|---|
+| Intel graphics | `8086:7d51` | ✅ Works | `i915` |
+| Internal display, 120 Hz with PSR1 | | ✅ Works | [No setup needed](docs/power.md#display-psr) |
+| Wi-Fi 7 (Intel BE201) | `8086:7740` | ✅ Works | `iwlwifi` |
+| Bluetooth | `8087:0037` | ✅ Works | `btusb` |
+| Fingerprint reader (Goodix) | `27c6:634c` | ✅ Works | Login and `sudo` |
+| Touchscreen | `2808:3dc2` | ✅ Works | Multi-touch |
+| Webcam (8 MP) | | ❗ Picture looks unprocessed, privacy light stays off | [Turned off in the BIOS for now](docs/camera.md) |
+| IR camera | | ❓ Not tested | [Not listed by `libcamera`](docs/camera.md) |
+| Speakers, microphone | | ✅ Works | SoundWire, Cirrus Logic amplifiers |
+| Suspend (s2idle) | | ✅ Works | [About 10% of the battery per day](docs/power.md#suspend) (about 0.4 W) |
+| Battery status and charging | | ✅ Works | Charge limits can be set |
+| Keyboard | | ✅ Works | Copilot key not tested |
+| Haptic touchpad | `27c6:0f62` | ✅ Works | Clicks work without the kernel's haptic support |
+| Thunderbolt 5, DisplayPort over USB-C | `8086:5780` | ❓ Not tested | |
+| Ambient light sensor | | ❓ Detected | |
+| SD card reader | `10ec:5264` | ✅ Works | `rtsx_pci` |
+| HDMI | | ✅ Works | |
+| 3.5 mm jack | | ❓ Not tested | |
+
+## Guides
+
+- [Power use](docs/power.md): suspend, display self refresh (PSR)
+- [Camera](docs/camera.md): why it is turned off for now
+
+## Licence
+
+[MIT](LICENSE)
