@@ -73,7 +73,7 @@ As of Fedora 45.
 
 ## Guides
 
-- [Power use](docs/power.md): suspend, display self refresh (PSR)
+- [Power use](docs/power.md): suspend, idle, display self refresh (PSR)
 - [Camera](docs/camera.md): why it is best turned off for now
 
 ## Licence

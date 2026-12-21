@@ -1,6 +1,6 @@
 # Power use
 
-All measurements on this page were taken with the Performance power mode.
+Unless noted, all measurements on this page were taken with the Performance power mode.
 
 ## Suspend
 
@@ -19,16 +19,30 @@ This figure comes from a single test. For comparison, the Dell Pro Max 18 Plus (
 [uses about 0.94 W](https://github.com/linux-dell/mb18250/blob/main/docs/power.md#suspend)
 asleep.
 
-The CPU package uses S0i2.1 during suspend and never reaches S0i2.2. After a week of uptime
-with several suspends, `pmc_core` reported:
+The CPU package uses S0i2.1 during suspend and never reaches S0i2.2. Over 182 hours
+asleep, across 12 suspends in one boot, `pmc_core` counted no time at all in S0i2.2:
 
-| Substate | Time |
-|---|---|
-| S0i2.0 | 1.8 s |
-| S0i2.1 | 26.4 hours |
-| S0i2.2 | 0 |
+```
+sudo cat /sys/kernel/debug/pmc_core/substate_residencies
+```
+
+The counters in this file wrap every 36.4 hours (2^32 ticks at 32,768 Hz), so the
+S0i2.0 and S0i2.1 figures are only useful over shorter periods. Between two readings with
+10.8 hours of suspend in between, S0i2.1 grew by the same 10.8 hours, so the package stays
+in S0i2.1 for nearly all of the time asleep.
 
 Whether S0i2.2 is reachable on this platform is not known.
+
+## Idle
+
+Screen on, nothing running, brightness at about one third, on battery:
+
+| Power mode | Battery drain | CPU package |
+|---|---|---|
+| Performance | 6.8 W | about 5 W |
+| Balanced | 5.9 W | about 3.5 W |
+
+With the screen on, the system does not enter S0ix (`SYS%LPI` in `turbostat` stays at 0).
 
 ## Display (PSR)
 

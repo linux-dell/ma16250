@@ -56,4 +56,6 @@ After each boot or resume, the kernel logs this once or more:
 auxiliary intel_ipu6.psys.40: Failed to get runtime PM
 ```
 
-Its effect, if any, is unknown.
+The IPU still powers down when the camera is not in use (its runtime PM status is
+`suspended`), so the message does not seem to keep it awake. Its effect, if any, is
+unknown.
