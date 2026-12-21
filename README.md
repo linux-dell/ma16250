@@ -23,6 +23,7 @@ away, with no workarounds. Everything in this repository is about what comes aft
 |---|---|
 | CPU | Intel Core Ultra 7 265H |
 | Memory | 32 GB LPDDR5X, 8400 MT/s, soldered |
+| Storage | Two M.2 slots, both PCIe 4.0 x4, both work |
 | GPU | Intel Arc 140T (integrated), no discrete GPU |
 | Display | 16-inch tandem OLED, 3840x2400, 30–120 Hz variable refresh, HDR, touch |
 | Camera | 8 MP with IR, no shutter |
@@ -67,7 +68,7 @@ As of Fedora 45.
 | Ambient light sensor | | ✅ Works | Automatic screen brightness in GNOME |
 | SD card reader | `10ec:5264` | ✅ Works | `rtsx_pci` |
 | HDMI | | ✅ Works | |
-| 3.5 mm jack | | ❓ Not tested | |
+| 3.5 mm jack | | ✅ Works | Headphones tested; headset microphone not tested |
 
 ## Guides
 
