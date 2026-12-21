@@ -44,7 +44,10 @@ use it at all.
 
 The unprocessed picture is not a safeguard. It already shows shapes and colours, so an app
 that reads the camera could turn it into a normal picture, and the light would stay off the
-whole time.
+whole time. This has been tried: a photo saved by GNOME Snapshot was turned into a
+picture with a recognisable face, using only a few lines of common image processing
+(joining the two half-height copies of the frame, denoising and per-channel colour
+correction).
 
 **Undo:** turn it back on in the BIOS setup.
 
