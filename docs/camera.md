@@ -24,6 +24,14 @@ Available cameras:
 
 The IR camera is not listed.
 
+## IR camera
+
+The IR camera does not work, so face login (for example with Howdy) is not possible. The
+kernel finds its sensor (`Found supported sensor HIMX1092:00` in the kernel log) and
+registers its illuminator, but kernel 7.3.8 has no driver for the Himax HM1092 sensor
+itself, so no driver binds to `i2c-HIMX1092:00`. Drivers for this sensor have been
+proposed on the linux-media mailing list since June 2026 but are not in this kernel.
+
 ## Privacy light
 
 The light next to the camera does not turn on while the camera is in use, so there is no

@@ -59,7 +59,7 @@ As of Fedora 45.
 | Fingerprint reader (Goodix) | `27c6:634c` | ✅ Works | Login and `sudo` |
 | Touchscreen | `2808:3dc2` | ✅ Works | Multi-touch |
 | Webcam (8 MP) | | ❗ Picture looks unprocessed, privacy light stays off | [Best turned off in the BIOS until fixed](docs/camera.md) |
-| IR camera | | ❓ Not tested | [Not listed by `libcamera`](docs/camera.md) |
+| IR camera | | ❌ No driver | [The kernel has no driver for its sensor yet](docs/camera.md#ir-camera) |
 | Speakers, microphone | | ✅ Works | SoundWire, Cirrus Logic amplifiers |
 | Suspend (s2idle) | | ✅ Works | [About 10% of the battery per day](docs/power.md#suspend) (about 0.4 W) |
 | Battery status and charging | | ✅ Works | Charge limits can be set |
