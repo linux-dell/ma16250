@@ -25,6 +25,10 @@ Switching the mode can swap the disk names (`nvme0n1` and `nvme1n1`). Fedora mou
 disks by UUID, so it is not affected, but scripts or commands that name a disk directly
 would then point at the other one.
 
+If you dual boot, note that Windows is less forgiving: a Windows installed with
+AHCI/NVMe fails to boot with `INACCESSIBLE_BOOT_DEVICE` (0x7B) after switching to RAID On.
+Switching back makes it boot again.
+
 ## Test machine
 
 **Ownership**: I currently have this device
