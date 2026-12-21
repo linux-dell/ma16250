@@ -63,7 +63,7 @@ As of Fedora 45.
 | Speakers, microphone | | ✅ Works | SoundWire, Cirrus Logic amplifiers |
 | Suspend (s2idle) | | ✅ Works | [About 10% of the battery per day](docs/power.md#suspend) (about 0.4 W) |
 | Battery status and charging | | ✅ Works | Charge limits can be set |
-| Keyboard | | ✅ Works | Copilot key not tested |
+| Keyboard | | ✅ Works | The Copilot key sends Shift+Super+F23, which can be used as a custom shortcut in GNOME |
 | Haptic touchpad | `27c6:0f62` | ✅ Works | Clicks work without the kernel's haptic support |
 | Thunderbolt 5, DisplayPort over USB-C | `8086:5780` | ❓ Not tested | |
 | Ambient light sensor | | ✅ Works | Automatic screen brightness in GNOME |
