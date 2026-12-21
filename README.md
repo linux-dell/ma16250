@@ -66,7 +66,7 @@ As of Fedora 45.
 | Keyboard | | ✅ Works | Copilot key not tested |
 | Haptic touchpad | `27c6:0f62` | ✅ Works | Clicks work without the kernel's haptic support |
 | Thunderbolt 5, DisplayPort over USB-C | `8086:5780` | ❓ Not tested | |
-| Ambient light sensor | | ❓ Detected | |
+| Ambient light sensor | | ✅ Works | Automatic screen brightness in GNOME |
 | SD card reader | `10ec:5264` | ✅ Works | `rtsx_pci` |
 | HDMI | | ✅ Works | |
 | 3.5 mm jack | | ❓ Not tested | |
