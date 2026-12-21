@@ -24,6 +24,25 @@ Available cameras:
 
 The IR camera is not listed.
 
+## Choosing the right camera
+
+Besides the camera from `libcamera`, which apps show as **Built-in Front Camera**, PipeWire
+lists dozens of raw IPU6 devices, each shown as **ipu6 (V4L2)**. If one of these is the
+default, apps open it and show a black picture. This happened with GNOME Snapshot on the
+Fedora 45 live image.
+
+Choose **Built-in Front Camera** in the app. To make it the default, find its number in the
+`Sources` list under `Video`, then set it:
+
+```
+wpctl status
+wpctl set-default <number>
+```
+
+The picture then looks as described above: unprocessed, with the privacy light off.
+
+**Undo:** `wpctl clear-default`
+
 ## IR camera
 
 The IR camera does not work, so face login (for example with Howdy) is not possible. The

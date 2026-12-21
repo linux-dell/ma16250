@@ -15,6 +15,16 @@ undo each fix.
 Nothing special is needed. Fedora Workstation installed normally and booted straight
 away, with no workarounds. Everything in this repository is about what comes after.
 
+The storage mode in the BIOS setup (**AHCI/NVMe** or **RAID On**, which is Intel RST with
+VMD) does not matter for installing. With either one, the installer sees both SSDs and an
+installed system boots. On some Dell models this option only shows after turning on
+**Advanced Setup** in the top left of the BIOS setup. This machine is tested with
+AHCI/NVMe; suspend with RAID On has not been tested yet.
+
+Switching the mode can swap the disk names (`nvme0n1` and `nvme1n1`). Fedora mounts its
+disks by UUID, so it is not affected, but scripts or commands that name a disk directly
+would then point at the other one.
+
 ## Test machine
 
 **Ownership**: I currently have this device
