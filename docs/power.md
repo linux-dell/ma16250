@@ -16,8 +16,7 @@ The only suspend mode available is `s2idle`. Measured with the lid closed on bat
 | Battery capacity reported by Linux | 92.7 Wh (98% health) |
 
 This figure comes from a single test. For comparison, the Dell Pro Max 18 Plus (MB18250)
-[uses about 0.94 W](https://github.com/linux-dell/mb18250/blob/main/docs/power.md#suspend)
-asleep.
+uses about 0.94 W asleep.
 
 The CPU package uses S0i2.1 during suspend and never reaches S0i2.2. Over 182 hours
 asleep, across 12 suspends in one boot, `pmc_core` counted no time at all in S0i2.2:

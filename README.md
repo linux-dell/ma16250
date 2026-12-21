@@ -10,8 +10,6 @@ undo each fix.
 > not mind which distribution you use, that is the easiest choice. This repository is for
 > everyone else.
 
-See also [Linux on the Dell Pro Max 18 Plus (MB18250)](https://github.com/linux-dell/mb18250).
-
 ## Installation
 
 Nothing special is needed. Fedora Workstation installed normally and booted straight
