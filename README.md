@@ -84,12 +84,13 @@ As of Fedora 45.
 | Presence sensor | | ✅ Works | GNOME does not use it. Also reports whether you look at the screen, and how far away you are. Detects nobody while the camera is covered |
 | SD card reader | `10ec:5264` | ✅ Works | `rtsx_pci` |
 | HDMI | | ✅ Works | |
-| NPU | `8086:7d1d` | ❓ Not tested | `intel_vpu` driver loaded |
+| NPU | `8086:7d1d` | ☑️ Works | [OpenVINO needs Intel's NPU compiler, which Fedora does not include](docs/npu.md) |
 
 ## Guides
 
 - [Power use](docs/power.md): suspend, idle, display self refresh (PSR)
 - [Camera](docs/camera.md): why it is best turned off for now
+- [NPU](docs/npu.md): setup, driver tests, and inference speed and power compared with the CPU and GPU
 
 ## Licence
 
