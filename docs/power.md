@@ -30,6 +30,13 @@ S0i2.0 and S0i2.1 figures are only useful over shorter periods. Between two read
 10.8 hours of suspend in between, S0i2.1 grew by the same 10.8 hours, so the package stays
 in S0i2.1 for nearly all of the time asleep.
 
+`/sys/power/suspend_stats/last_hw_sleep` wraps even sooner, every 71.6 minutes (2^32
+microseconds), so after a long suspend it shows far less time than the machine really spent
+asleep.
+
+The storage mode in the BIOS setup makes no difference here. With **RAID On** (Intel RST
+with VMD), a suspend of 26.7 hours used 0.40 W and spent 99.9% of the time in S0i2.1.
+
 Whether S0i2.2 is reachable on this platform is not known.
 
 ## Idle

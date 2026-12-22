@@ -18,8 +18,8 @@ away, with no workarounds. Everything in this repository is about what comes aft
 The storage mode in the BIOS setup (**AHCI/NVMe** or **RAID On**, which is Intel RST with
 VMD) does not matter for installing. With either one, the installer sees both SSDs and an
 installed system boots. On some Dell models this option only shows after turning on
-**Advanced Setup** in the top left of the BIOS setup. This machine is tested with
-AHCI/NVMe; suspend with RAID On has not been tested yet.
+**Advanced Setup** in the top left of the BIOS setup. Suspend also uses the same power with
+either mode (about 0.4 W). This machine is otherwise tested with AHCI/NVMe.
 
 Switching the mode can swap the disk names (`nvme0n1` and `nvme1n1`). Fedora mounts its
 disks by UUID, so it is not affected, but scripts or commands that name a disk directly
@@ -68,21 +68,23 @@ As of Fedora 45.
 | Intel graphics | `8086:7d51` | ✅ Works | `i915` |
 | Internal display, 120 Hz with PSR1 | | ✅ Works | [No setup needed](docs/power.md#display-psr) |
 | Wi-Fi 7 (Intel BE201) | `8086:7740` | ✅ Works | `iwlwifi` |
-| Bluetooth | `8087:0037` | ✅ Works | `btusb` |
 | Fingerprint reader (Goodix) | `27c6:634c` | ✅ Works | Login and `sudo` |
-| Touchscreen | `2808:3dc2` | ✅ Works | Multi-touch |
+| Suspend (s2idle) | | ✅ Works | [About 10% of the battery per day](docs/power.md#suspend) (about 0.4 W) |
 | Webcam (8 MP) | | ❗ Picture looks unprocessed, privacy light stays off | [Best turned off in the BIOS until fixed](docs/camera.md) |
 | IR camera | | ❌ No driver | [The kernel has no driver for its sensor yet](docs/camera.md#ir-camera) |
 | Speakers, microphone | | ✅ Works | SoundWire, Cirrus Logic amplifiers |
-| Suspend (s2idle) | | ✅ Works | [About 10% of the battery per day](docs/power.md#suspend) (about 0.4 W) |
-| Battery status and charging | | ✅ Works | Charge limits can be set |
+| 3.5 mm jack | | ✅ Works | Tested with headphones, not with a headset microphone |
+| Bluetooth | `8087:0037` | ✅ Works | `btusb` |
 | Keyboard | | ✅ Works | The Copilot key sends Shift+Super+F23, which can be used as a custom shortcut in GNOME |
 | Haptic touchpad | `27c6:0f62` | ✅ Works | Clicks work without the kernel's haptic support |
+| Touchscreen | `2808:3dc2` | ✅ Works | Multi-touch |
 | Thunderbolt 5, DisplayPort over USB-C | `8086:5780` | ❓ Not tested | |
+| Battery status and charging | | ✅ Works | Charge limits can be set |
 | Ambient light sensor | | ✅ Works | Automatic screen brightness in GNOME |
+| Presence sensor | | ✅ Works | GNOME does not use it. Also reports whether you look at the screen, and how far away you are. Detects nobody while the camera is covered |
 | SD card reader | `10ec:5264` | ✅ Works | `rtsx_pci` |
 | HDMI | | ✅ Works | |
-| 3.5 mm jack | | ✅ Works | Headphones tested; headset microphone not tested |
+| NPU | `8086:7d1d` | ❓ Not tested | `intel_vpu` driver loaded |
 
 ## Guides
 
