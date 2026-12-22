@@ -1,33 +1,20 @@
 # Linux on the Dell Pro Max 16 Premium (MA16250)
 
-Notes from running Fedora on one MA16250: what works, what needed fixing, and how to
-undo each fix.
-
 > Unofficial. Not affiliated with or endorsed by Dell or the Fedora Project.
 
 > [!TIP]
-> Dell officially supports this laptop with its OEM version of Ubuntu 24.04 LTS. If you do
-> not mind which distribution you use, that is the easiest choice. This repository is for
-> everyone else.
+> Dell supports this laptop with its OEM Ubuntu 24.04 LTS image, available from
+> [Dell's official website](https://www.dell.com/support/product-details/en-au/product/dell-pro-max-ma16250-laptop/drivers). **If you use the official image, you likely do not
+> need this repository.**
 
-## Installation
+## Official support
 
-Nothing special is needed. Fedora Workstation installed normally and booted straight
-away, with no workarounds. Everything in this repository is about what comes after.
-
-The storage mode in the BIOS setup (**AHCI/NVMe** or **RAID On**, which is Intel RST with
-VMD) does not matter for installing. With either one, the installer sees both SSDs and an
-installed system boots. On some Dell models this option only shows after turning on
-**Advanced Setup** in the top left of the BIOS setup. Suspend also uses the same power with
-either mode (about 0.4 W). This machine is otherwise tested with AHCI/NVMe.
-
-Switching the mode can swap the disk names (`nvme0n1` and `nvme1n1`). Fedora mounts its
-disks by UUID, so it is not affected, but scripts or commands that name a disk directly
-would then point at the other one.
-
-If you dual boot, note that Windows is less forgiving: a Windows installed with
-AHCI/NVMe fails to boot with `INACCESSIBLE_BOOT_DEVICE` (0x7B) after switching to RAID On.
-Switching back makes it boot again.
+| | Supported | | Certificate |
+|---|---|---|---|
+| Ubuntu | Yes | Core Ultra 7 265H, 32 GB, Intel graphics only | [202504-36597](https://ubuntu.com/certified/202504-36597) |
+| | | Core Ultra 7 265H, 32 GB, NVIDIA GPU (`10de:2db8`) | [202504-36641](https://ubuntu.com/certified/202504-36641) |
+| | | Core Ultra 9 285H, 64 GB | [202504-36642](https://ubuntu.com/certified/202504-36642) |
+| RHEL | Yes | | [283917](https://catalog.redhat.com/hardware/system/detail/283917) |
 
 ## Test machine
 
@@ -47,7 +34,29 @@ Switching back makes it boot again.
 | BIOS | 1.12.0 (2026-07-14), Secure Boot enabled |
 | OS | Fedora Workstation 45, kernel 7.3.8, GNOME 51 on Wayland |
 
-Last checked: 2026-12-21. Other configurations and versions may behave differently.
+> [!NOTE]
+> The tests use Fedora, but this repository prefers solutions that work on any
+> distribution.
+
+## Installation
+
+Nothing special is needed. Fedora Workstation installed normally and booted straight
+away, with no workarounds. Everything in this repository is about what comes after.
+
+The storage mode in the BIOS setup (**AHCI/NVMe** or **RAID On**, which is Intel RST with
+VMD) does not matter for installing. With either one, the installer sees both SSDs and an
+installed system boots. On some Dell models this option only shows after turning on
+**Advanced Setup** in the top left of the BIOS setup. Suspend also uses the same power with
+either mode (about 0.4 W). This machine is otherwise tested with AHCI/NVMe.
+
+Switching the mode can swap the disk names (`nvme0n1` and `nvme1n1`). Fedora mounts its
+disks by UUID, so it is not affected, but scripts or commands that name a disk directly
+would then point at the other one.
+
+If you dual boot, note that Windows is less forgiving: a Windows 11 installed with
+AHCI/NVMe fails to boot with `INACCESSIBLE_BOOT_DEVICE` (0x7B, on a black screen) after
+switching to RAID On. Switching back makes it boot again straight away, without asking for
+the BitLocker recovery key.
 
 ## Hardware status
 
@@ -58,8 +67,9 @@ As of Fedora 45.
 | ✅ | Works out of the box |
 | ✳️ | Works, but worth a look, for example something to optimise |
 | ☑️ | Works after extra steps, such as installing a driver or running a script |
-| ❗ | Works, but with a problem that seriously affects use |
-| 🔄 | Work in progress |
+| ❗ | Works, but with a problem that affects use |
+| **⚠️** | **Needs action from the user to avoid a problem** |
+| 🔄 | Work in progress by us |
 | ❌ | Does not work, or no solution found yet |
 | ❓ | Unknown or not tested |
 
@@ -70,7 +80,7 @@ As of Fedora 45.
 | Wi-Fi 7 (Intel BE201) | `8086:7740` | ✅ Works | `iwlwifi` |
 | Fingerprint reader (Goodix) | `27c6:634c` | ✅ Works | Login and `sudo` |
 | Suspend (s2idle) | | ✅ Works | [About 10% of the battery per day](docs/power.md#suspend) (about 0.4 W) |
-| Webcam (8 MP) | | ❗ Picture looks unprocessed, privacy light stays off | [Best turned off in the BIOS until fixed](docs/camera.md) |
+| **Webcam (8 MP)** | | **⚠️ Picture looks unprocessed, privacy light stays off** | **[Best turned off in the BIOS until fixed](docs/camera.md)** |
 | IR camera | | ❌ No driver | [The kernel has no driver for its sensor yet](docs/camera.md#ir-camera) |
 | Speakers, microphone | | ✅ Works | SoundWire, Cirrus Logic amplifiers |
 | 3.5 mm jack | | ✅ Works | Tested with headphones, not with a headset microphone |
