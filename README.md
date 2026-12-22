@@ -11,10 +11,10 @@
 
 | | | | |
 |---|---|---|---|
-| Ubuntu | Supported | Core Ultra 7 265H, 32 GB, Intel graphics only | [202504-36597](https://ubuntu.com/certified/202504-36597) |
+| Ubuntu | Certified | Core Ultra 7 265H, 32 GB, Intel graphics only | [202504-36597](https://ubuntu.com/certified/202504-36597) |
 | | | Core Ultra 7 265H, 32 GB, NVIDIA GPU (`10de:2db8`) | [202504-36641](https://ubuntu.com/certified/202504-36641) |
 | | | Core Ultra 9 285H, 64 GB | [202504-36642](https://ubuntu.com/certified/202504-36642) |
-| RHEL | Supported | | [283917](https://catalog.redhat.com/hardware/system/detail/283917) |
+| RHEL | Certified | RHEL 9.6 – 9.x | [283917](https://catalog.redhat.com/hardware/system/detail/283917) |
 
 ## Test machine
 
