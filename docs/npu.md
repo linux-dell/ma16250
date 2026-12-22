@@ -54,12 +54,12 @@ condition, with the screen off. Power is the CPU package power (RAPL), which inc
 integrated GPU and the NPU; idle is the package power with nothing running. Ranges are
 over the 3 runs.
 
-| | Battery, Balanced | Battery, Performance | AC, Performance | AC, Balanced |
+| | Battery, Balanced | Battery, Performance | AC, Balanced | AC, Performance |
 |---|---|---|---|---|
-| Idle | 3.2 W | 6.4–6.6 W | 5.9–6.9 W | 3.1 W |
-| CPU | 77–78 FPS, 24 W | 136–139 FPS, 78–80 W | 137–141 FPS, 79–85 W | 78–79 FPS, 25 W |
-| Integrated GPU | 720–723 FPS, 17–18 W | 853–889 FPS, 31–33 W | 963–969 FPS, 35–38 W | 718–722 FPS, 17–18 W |
-| NPU | 502–503 FPS, 16 W | 525–526 FPS, 25 W | 528 FPS, 25 W | 502–503 FPS, 16 W |
+| Idle | 3.2 W | 6.4–6.6 W | 3.1 W | 5.9–6.9 W |
+| CPU | 77–78 FPS, 24 W | 136–139 FPS, 78–80 W | 78–79 FPS, 25 W | 137–141 FPS, 79–85 W |
+| Integrated GPU | 720–723 FPS, 17–18 W | 853–889 FPS, 31–33 W | 718–722 FPS, 17–18 W | 963–969 FPS, 35–38 W |
+| NPU | 502–503 FPS, 16 W | 525–526 FPS, 25 W | 502–503 FPS, 16 W | 528 FPS, 25 W |
 
 - The NPU runs at 1600 MHz in every condition. Performance mode makes it only about 4.5%
   faster, for about 9 W more.

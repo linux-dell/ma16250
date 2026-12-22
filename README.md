@@ -38,25 +38,15 @@
 > The tests use Fedora, but this repository prefers solutions that work on any
 > distribution.
 
-## Installation
+## OS Installation
 
-Nothing special is needed. Fedora Workstation installed normally and booted straight
-away, with no workarounds. Everything in this repository is about what comes after.
+Fedora 45 Workstation installs normally. On this laptop it works with either storage mode in
+the BIOS setup (AHCI/NVMe or RAID On).
 
-The storage mode in the BIOS setup (**AHCI/NVMe** or **RAID On**, which is Intel RST with
-VMD) does not matter for installing. With either one, the installer sees both SSDs and an
-installed system boots. On some Dell models this option only shows after turning on
-**Advanced Setup** in the top left of the BIOS setup. Suspend also uses the same power with
-either mode (about 0.4 W). This machine is otherwise tested with AHCI/NVMe.
-
-Switching the mode can swap the disk names (`nvme0n1` and `nvme1n1`). Fedora mounts its
-disks by UUID, so it is not affected, but scripts or commands that name a disk directly
-would then point at the other one.
-
-If you dual boot, note that Windows is less forgiving: a Windows 11 installed with
-AHCI/NVMe fails to boot with `INACCESSIBLE_BOOT_DEVICE` (0x7B, on a black screen) after
-switching to RAID On. Switching back makes it boot again straight away, without asking for
-the BitLocker recovery key.
+> [!TIP]
+> AHCI/NVMe is recommended. See
+> [firmware-setup](https://github.com/linux-dell/firmware-setup#storage-mode-satanvme-operation)
+> for details, **especially if Windows is installed**.
 
 ## Hardware status
 
