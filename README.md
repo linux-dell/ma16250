@@ -81,7 +81,7 @@ As of Fedora 45.
 | Touchscreen | `2808:3dc2` | ✅ | Multi-touch |
 | Thunderbolt 5, DisplayPort over USB-C | `8086:5780` | ❓ | |
 | Battery status and charging | | ✅ | |
-| **Charging limits** | | **⚠️ Needs a one-time step** | **[See below](#charging-limits)** |
+| Charging limits | | ✅ | [See below](#charging-limits) |
 | Ambient light sensor | | ✅ | Automatic screen brightness in GNOME |
 | Presence sensor | | ✅ | GNOME does not use it. Also reports whether you look at the screen, and how far away you are. Detects nobody while the camera is covered |
 | SD card reader | `10ec:5264` | ✅ | `rtsx_pci` |
