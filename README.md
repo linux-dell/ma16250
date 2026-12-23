@@ -38,7 +38,7 @@
 > The tests use Fedora, but this repository prefers solutions that work on any
 > distribution.
 
-## OS Installation
+## OS installation
 
 Fedora 45 Workstation installs normally. On this laptop it works with either storage mode in
 the BIOS setup (AHCI/NVMe or RAID On).
@@ -65,26 +65,58 @@ As of Fedora 45.
 
 | Hardware | ID | Status | Notes |
 |---|---|---|---|
-| Intel graphics | `8086:7d51` | ✅ Works | `i915` |
-| Internal display, 120 Hz with PSR1 | | ✅ Works | [No setup needed](docs/power.md#display-psr) |
-| Wi-Fi 7 (Intel BE201) | `8086:7740` | ✅ Works | `iwlwifi` |
-| Fingerprint reader (Goodix) | `27c6:634c` | ✅ Works | Login and `sudo` |
-| Suspend (s2idle) | | ✅ Works | [About 10% of the battery per day](docs/power.md#suspend) (about 0.4 W) |
-| **Webcam (8 MP)** | | **⚠️ Picture looks unprocessed, privacy light stays off** | **[Best turned off in the BIOS until fixed](docs/camera.md)** |
-| IR camera | | ❌ No driver | [The kernel has no driver for its sensor yet](docs/camera.md#ir-camera) |
-| Speakers, microphone | | ✅ Works | SoundWire, Cirrus Logic amplifiers |
-| 3.5 mm jack | | ✅ Works | Tested with headphones, not with a headset microphone |
-| Bluetooth | `8087:0037` | ✅ Works | `btusb` |
-| Keyboard | | ✅ Works | The Copilot key sends Shift+Super+F23, which can be used as a custom shortcut in GNOME |
-| Haptic touchpad | `27c6:0f62` | ✅ Works | Clicks work without the kernel's haptic support |
-| Touchscreen | `2808:3dc2` | ✅ Works | Multi-touch |
-| Thunderbolt 5, DisplayPort over USB-C | `8086:5780` | ❓ Not tested | |
-| Battery status and charging | | ✅ Works | Charge limits can be set |
-| Ambient light sensor | | ✅ Works | Automatic screen brightness in GNOME |
-| Presence sensor | | ✅ Works | GNOME does not use it. Also reports whether you look at the screen, and how far away you are. Detects nobody while the camera is covered |
-| SD card reader | `10ec:5264` | ✅ Works | `rtsx_pci` |
-| HDMI | | ✅ Works | |
-| NPU | `8086:7d1d` | ☑️ Works | [OpenVINO needs Intel's NPU compiler, which Fedora does not include](docs/npu.md) |
+| Intel graphics | `8086:7d51` | ✅ | `i915` |
+| Internal display, 120 Hz with PSR1 | | ✅ | [No setup needed](docs/power.md#display-psr) |
+| Wi-Fi 7 (Intel BE201) | `8086:7740` | ✅ | `iwlwifi` |
+| Fingerprint reader (Goodix) | `27c6:634c` | ✅ | Login and `sudo` |
+| Suspend (s2idle) | | ✅ | [About 10% of the battery per day](docs/power.md#suspend) (about 0.4 W) |
+| **Webcam (8 MP)** | | **⚠️ Privacy warning** | **[See below](#webcam)** |
+| IR camera | | ❌ | [No driver yet](#ir-camera) |
+| Speakers, microphone | | ✅ | SoundWire, Cirrus Logic amplifiers |
+| 3.5 mm jack | | ✅ | Tested with headphones, not with a headset microphone |
+| Bluetooth | `8087:0037` | ✅ | `btusb` |
+| Keyboard | | ✅ | The Copilot key sends Shift+Super+F23, which can be used as a custom shortcut in GNOME |
+| Haptic touchpad | `27c6:0f62` | ✅ | Clicks work without the kernel's haptic support |
+| Touchscreen | `2808:3dc2` | ✅ | Multi-touch |
+| Thunderbolt 5, DisplayPort over USB-C | `8086:5780` | ❓ | |
+| Battery status and charging | | ✅ | Charge limits can be set |
+| Ambient light sensor | | ✅ | Automatic screen brightness in GNOME |
+| Presence sensor | | ✅ | GNOME does not use it. Also reports whether you look at the screen, and how far away you are. Detects nobody while the camera is covered |
+| SD card reader | `10ec:5264` | ✅ | `rtsx_pci` |
+| HDMI | | ✅ | |
+| NPU | `8086:7d1d` | ☑️ | [Needs Intel's NPU compiler](#npu) |
+
+## AI capability
+
+See [benchmark](docs/npu.md#inference).
+
+## Known issues
+
+### Webcam
+
+**Problem:** the picture looks like raw sensor output, without colour or brightness
+correction, and the privacy light stays off while the camera is in use, so you cannot tell
+when it is recording.
+
+**Solution:** none yet. Until it is fixed, turn the camera off in the BIOS setup. Details:
+[Camera](docs/camera.md).
+
+### IR camera
+
+**Problem:** the kernel has no driver for its sensor (Himax HM1092), so the IR camera does
+not work.
+
+**Solution:** none yet. Driver patches have been proposed on the linux-media mailing list
+but are not in the kernel. Details: [Camera](docs/camera.md#ir-camera).
+
+### NPU
+
+**Problem:** OpenVINO lists the NPU, but compiling any model for it fails with
+`ZE_RESULT_ERROR_UNSUPPORTED_FEATURE`, because Fedora's `intel-npu-driver` does not include
+the model compiler.
+
+**Solution:** use the compiler library from Intel's `linux-npu-driver` release of the same
+version. Details: [NPU](docs/npu.md#setup).
 
 ## Guides
 
