@@ -103,6 +103,9 @@ when it is recording.
 **Solution:** none yet. Until it is fixed, turn the camera off in the BIOS setup. Details:
 [Camera](docs/camera.md).
 
+> [!TIP]
+> Turning the camera off does not affect the presence sensor.
+
 ### IR camera
 
 **Problem:** the kernel has no driver for its sensor (Himax HM1092), so the IR camera does

@@ -69,6 +69,9 @@ gpio_usbio.usbio-gpio usbio.usbio-gpio.0: [Firmware Bug]: GPIO 4 is not in FW pi
 Until the privacy light works, turn the camera off in the BIOS setup. Apps then cannot
 use it at all.
 
+> [!TIP]
+> Turning the camera off does not affect the presence sensor.
+
 The unprocessed picture is not a safeguard. It already shows shapes and colours, so an app
 that reads the camera could turn it into a normal picture, and the light would stay off the
 whole time. This has been tried: a photo saved by GNOME Snapshot was turned into a
