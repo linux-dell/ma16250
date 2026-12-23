@@ -62,6 +62,7 @@ As of Fedora 45.
 | 🔄 | Work in progress by us |
 | ❌ | Does not work, or no solution found yet |
 | ❓ | Unknown or not tested |
+| ➖ | Not supported / not applicable |
 
 | Hardware | ID | Status | Notes |
 |---|---|---|---|
@@ -79,7 +80,8 @@ As of Fedora 45.
 | Haptic touchpad | `27c6:0f62` | ✅ | Clicks work without the kernel's haptic support |
 | Touchscreen | `2808:3dc2` | ✅ | Multi-touch |
 | Thunderbolt 5, DisplayPort over USB-C | `8086:5780` | ❓ | |
-| Battery status and charging | | ✅ | Charge limits can be set |
+| Battery status and charging | | ✅ | |
+| **Charging limits** | | **⚠️ Needs a one-time step** | **[See below](#charging-limits)** |
 | Ambient light sensor | | ✅ | Automatic screen brightness in GNOME |
 | Presence sensor | | ✅ | GNOME does not use it. Also reports whether you look at the screen, and how far away you are. Detects nobody while the camera is covered |
 | SD card reader | `10ec:5264` | ✅ | `rtsx_pci` |
@@ -117,6 +119,28 @@ the model compiler.
 
 **Solution:** use the compiler library from Intel's `linux-npu-driver` release of the same
 version. Details: [NPU](docs/npu.md#setup).
+
+### Charging limits
+
+**Problem:** GNOME's Preserve Battery Health, and the BIOS setting it uses (Custom
+charging with start and stop levels), may not work:
+
+- With a BIOS admin password set, Linux cannot change the limits, and GNOME goes back to
+  Maximize Charge after every reboot. See
+  [firmware-setup](https://github.com/linux-dell/firmware-setup#admin-password-and-battery-charge-limits).
+- Even with the limits set, the laptop at first ignored them and charged to 100%, whether
+  they were set in the BIOS setup or from Linux. It started to stop at the limit only after
+  the limits were changed once from Linux to different values. From then on it kept
+  stopping at the limit after unplugging, suspend and reboots, also with new values set in
+  the BIOS setup. Why it ignored them before is not known.
+
+**Solution:** remove the BIOS admin password. Then, in GNOME Settings, under Power, switch
+Battery Charging to Maximize Charge and back to Preserve Battery Health once. To check,
+plug in while the battery is above the stop level: `/sys/class/power_supply/BAT0/status`
+should read `Not charging`.
+
+GNOME uses the start and stop levels stored in the BIOS (change them in the BIOS setup).
+Choosing Maximize Charge switches the BIOS charging mode to Standard.
 
 ## Guides
 
