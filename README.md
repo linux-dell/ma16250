@@ -100,8 +100,8 @@ See [benchmark](docs/npu.md#inference).
 correction, and the privacy light stays off while the camera is in use, so you cannot tell
 when it is recording.
 
-**Solution:** none yet. Until it is fixed, turn the camera off in the BIOS setup. Details:
-[Camera](docs/camera.md).
+**Solution:** none yet. Until it is fixed, turn the camera off in the BIOS setup. The
+privacy light is fixed in the kernel, expected in 7.5. Details: [Camera](docs/camera.md).
 
 > [!TIP]
 > Turning the camera off does not affect the presence sensor.
