@@ -86,7 +86,7 @@ As of Fedora 45.
 | Presence sensor | | ✅ | GNOME does not use it. Also reports whether you look at the screen, and how far away you are. Detects nobody while the camera is covered |
 | SD card reader | `10ec:5264` | ✅ | `rtsx_pci` |
 | HDMI | | ✅ | |
-| NPU | `8086:7d1d` | ☑️ | [Needs Intel's NPU compiler](#npu) |
+| **NPU** | `8086:7d1d` | **⚠️ Privacy warning** | **[See below](#npu)** |
 
 ## AI capability
 
@@ -118,10 +118,11 @@ but are not in the kernel. Details: [Camera](docs/camera.md#ir-camera).
 
 **Problem:** OpenVINO lists the NPU, but compiling any model for it fails with
 `ZE_RESULT_ERROR_UNSUPPORTED_FEATURE`, because Fedora's `intel-npu-driver` does not include
-the model compiler.
+the model compiler. Also, OpenVINO sends telemetry by default.
 
 **Solution:** use the compiler library from Intel's `linux-npu-driver` release of the same
-version. Steps: [npu-intel-3720](https://github.com/linux-dell/npu-intel-3720#setup).
+version, and turn off OpenVINO's telemetry. Steps:
+[npu-intel-3720](https://github.com/linux-dell/npu-intel-3720#setup).
 
 ### Charging limits
 
