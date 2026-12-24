@@ -121,7 +121,7 @@ but are not in the kernel. Details: [Camera](docs/camera.md#ir-camera).
 the model compiler.
 
 **Solution:** use the compiler library from Intel's `linux-npu-driver` release of the same
-version. Details: [NPU](docs/npu.md#setup).
+version. Steps: [npu-intel-3720](https://github.com/linux-dell/npu-intel-3720#setup).
 
 ### Charging limits
 
