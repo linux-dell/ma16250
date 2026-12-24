@@ -1,5 +1,10 @@
 # NPU
 
+> [!CAUTION]
+> OpenVINO has telemetry turned on by default: every program that imports it sends usage
+> data to Intel through Google Analytics. See
+> [Turn off OpenVINO telemetry](https://github.com/linux-dell/npu-intel-3720#turn-off-openvino-telemetry).
+
 **Status: works on Fedora 45 after one extra step.** The NPU (Intel NPU 3720, "Intel AI
 Boost", PCI `8086:7d1d`) passes Intel's driver tests and runs inference through OpenVINO
 at its full clock in every power mode. On this laptop's own test model, though, the
