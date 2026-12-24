@@ -50,19 +50,30 @@ kernel finds its sensor (`Found supported sensor HIMX1092:00` in the kernel log)
 registers its illuminator, but kernel 7.3.8 has no driver for the Himax HM1092 sensor
 itself, so no driver binds to `i2c-HIMX1092:00`. Drivers for this sensor have been
 proposed on the linux-media mailing list since June 2026 but are not in this kernel.
+Dell's Ubuntu 24.04 recovery image for this laptop has no driver for it either.
 
 ## Privacy light
 
 The light next to the camera does not turn on while the camera is in use, so there is no
-sign that it is recording. The kernel registers a light only for the IR camera's
-illuminator (`HIMX1092_00::ir_flood_led` in `/sys/class/leds`), and none for the 8 MP camera.
+sign that it is recording. The light is controlled by the camera's vision sensing chip
+(Synaptics SVP7500, `06cb:0701`, driver `intel_cvs`). The driver tells the chip that the
+system controls the light, but never turns it on, so the light stays off.
 
-The kernel also logs this when the USB bridge that controls the camera's power and lights
-starts. Whether it is related has not been checked:
+This is fixed in the kernel: the fix
+([976b5cde5161](https://git.kernel.org/torvalds/c/976b5cde5161)) leaves the light to the
+chip, which then turns it on while the camera is in use. It is expected in kernel 7.5 and
+in later stable updates of older kernels. Kernel 7.3.10 does not have it yet. To check a
+new kernel, look for this line in the kernel log (`journalctl -k -b | grep Quirks`):
 
 ```
-gpio_usbio.usbio-gpio usbio.usbio-gpio.0: [Firmware Bug]: GPIO 4 is not in FW pins bitmap
+intel_cvs i2c-INTC10E0:00: Quirks: 0x3a (VID:0x06cb PID:0x0701)
 ```
+
+`0x7a` means the fix is missing.
+
+The kernel also logs `[Firmware Bug]: GPIO 4 is not in FW pins bitmap` when the USB bridge
+that controls the camera's power starts. It is not related to the light: GPIO 4 is not
+used.
 
 ## Recommendation
 

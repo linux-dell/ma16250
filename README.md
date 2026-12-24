@@ -112,7 +112,8 @@ when it is recording.
 not work.
 
 **Solution:** none yet. Driver patches have been proposed on the linux-media mailing list
-but are not in the kernel. Details: [Camera](docs/camera.md#ir-camera).
+but are not in the kernel. Dell's Ubuntu image for this laptop has no driver for it either.
+Details: [Camera](docs/camera.md#ir-camera).
 
 ### NPU
 
